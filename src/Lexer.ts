@@ -34,6 +34,8 @@ export class _Lexer<ParserOutput = string, RendererOutput = string> {
     top: boolean;
     /** lexing the content of a block quote, whose nested markers the outermost one has expanded */
     inBlockquote: boolean;
+    /** lexing the content of a list item, whose outermost list restores fenced code tabs */
+    inList?: boolean;
     /** Source column after container markers, or -1 for a lazy table delimiter. */
     lineColumn?: (remaining: number) => number;
     /** Header and delimiter rejected before paragraph tokenization. */
